@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Forever After | Wedding Invitation</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+
+   <link rel="stylesheet" href="style.css">
+</head>
+<body>
+     <div id="leaf-container"></div>
+
+    <audio id="wedding-song" loop>
+        <source src="Kudmayi (Film Version)  Rocky Aur Rani Kii Prem Kahaani  Ranveer  Alia  Shahid  Pritam Amitabh.mp3" type="audio/mpeg">
+    </audio>
+
+    <button id="music-control" onclick="toggleMusic()">🎵</button>
+
+    <!-- 3  -->
+ <div id="welcome-screen">
+        <div class="invitation-box animate__animated animate__fadeIn">
+            <div class="welcome-title">You Are Invited</div>
+            <div class="couple-names">Aarav & Diya</div>
+            <button class="btn btn-open"    onclick="startEverything()">Open Invitation</button>
+            <p class="mt-4 small italic">Tap to begin the celebration</p>
+        </div>
+    </div>
+    <section id="main-content">
+    <section class="hero-section">
+        <div class="animate__animated animate__fadeInDown">
+            <h1 class="hero-title">Rahul & Priya</h1>
+            <p class="fs-4">Are getting married!</p>
+            <p class="fw-light">December 25, 2026</p>
+        </div>
+    </section>
+
+    <div class="container my-5 py-5">
+        <h2 class="text-center mb-5 animate__animated animate__fadeInUp" style="font-family: 'Great Vibes'; font-size: 3.5rem;">The Wedding Events</h2>
+        
+        <ul class="nav nav-pills justify-content-center mb-4 animate__animated animate__zoomIn" id="weddingTab" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="haldi-tab" data-bs-toggle="pill" data-bs-target="#haldi" type="button">Haldi</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="sangeet-tab" data-bs-toggle="pill" data-bs-target="#sangeet" type="button">Sangeet</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="marriage-tab" data-bs-toggle="pill" data-bs-target="#marriage" type="button">Marriage</button>
+            </li>
+        </ul>
+
+        <div class="tab-content" id="weddingTabContent">
+            <div class="tab-pane fade show active" id="haldi" role="tabpanel">
+                <div class="event-card text-center animate__animated animate__fadeIn">
+                    <h3>💛 Haldi Ceremony</h3>
+                    <p class="text-muted">Dec 23, 2026 | 10:00 AM onwards</p>
+                    <p>Join us for a morning of sun, turmeric, and laughter as we prep for the big day!</p>
+                </div>
+            </div>
+
+            <div class="tab-pane fade" id="sangeet" role="tabpanel">
+                <div class="event-card text-center animate__animated animate__fadeIn">
+                    <h3>💃 Sangeet Night</h3>
+                    <p class="text-muted">Dec 24, 2026 | 7:00 PM onwards</p>
+                    <p>Keep your dancing shoes ready for a night full of music and performances.</p>
+                </div>
+            </div>
+
+            <div class="tab-pane fade" id="marriage" role="tabpanel">
+                <div class="event-card text-center animate__animated animate__fadeIn">
+                    <h3>💍 The Grand Wedding</h3>
+                    <p class="text-muted">Dec 25, 2026 | 6:00 PM onwards</p>
+                    <p>Witness the union of two souls under the stars.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container mb-5">
+        <div class="row g-4 align-items-center">
+            <div class="col-md-6">
+                <h2 style="font-family: 'Great Vibes'; font-size: 3rem;">How to Reach</h2>
+                <p>The Grand Palace, MG Road, Udaipur, Rajasthan.</p>
+                <p><strong>Contact:</strong> +91 98765 43210</p>
+            </div>
+            <div class="col-md-6">
+                <div class="map-container shadow">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d116120.3541457811!2d73.65487739564035!3d24.562916174805726!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3967e56550a14411%3A0xdbd89953f1f7594c!2sUdaipur%2C%20Rajasthan!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin" 
+                        width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <h3 style="font-family: 'Great Vibes'; font-size: 2.5rem;">See you there!</h3>
+            <p>Made with ❤️ for Rahul & Priya</p>
+        </div>
+    </footer>
+</section>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Smooth Animation trigger when switching tabs
+        const triggerTabList = [].slice.call(document.querySelectorAll('#weddingTab button'))
+        triggerTabList.forEach(function (triggerEl) {
+            triggerEl.addEventListener('shown.bs.tab', function (event) {
+                const targetId = event.target.getAttribute('data-bs-target');
+                const targetContent = document.querySelector(targetId + ' .event-card');
+                targetContent.classList.remove('animate__fadeIn');
+                void targetContent.offsetWidth; // Trigger reflow
+                targetContent.classList.add('animate__fadeIn');
+            })
+        })
+    </script>
+      <script>
+        function openInvitation() {
+            // Slide up the welcome screen
+            const welcome = document.getElementById('welcome-screen');
+            const main = document.getElementById('main-content');
+            
+            welcome.style.transform = 'translateY(-100%)';
+            
+            // Show main content
+            setTimeout(() => {
+                main.style.opacity = '1';
+                welcome.style.display = 'none';
+            }, 800);
+        }
+    </script>
+    <script>
+        // --- 1. Falling Petals Logic ---
+        function createPetal() {
+            const container = document.getElementById('leaf-container');
+            const petal = document.createElement('div');
+            petal.classList.add('petal');
+            
+            petal.style.left = Math.random() * 100 + 'vw';
+            petal.style.width = Math.random() * 15 + 10 + 'px';
+            petal.style.height = petal.style.width;
+            petal.style.animationDuration = Math.random() * 3 + 2 + 's'; 
+            
+            container.appendChild(petal);
+            setTimeout(() => { petal.remove(); }, 5000);
+        }
+        setInterval(createPetal, 300);
+
+        // --- 2. Open Invitation Logic ---
+        const song = document.getElementById('wedding-song');
+        const musicBtn = document.getElementById('music-control');
+
+        function startEverything() {
+            // Hide Welcome Screen
+            document.getElementById('welcome-screen').style.transform = 'translateY(-100%)';
+            
+            // Show Content
+            const main = document.getElementById('main-content');
+            main.style.opacity = '1';
+            
+            // Play Music
+            song.play();
+            musicBtn.style.display = 'block';
+        }
+
+        // --- 3. Music Toggle Logic ---
+        function toggleMusic() {
+            if (song.paused) {
+                song.play();
+                musicBtn.innerText = '🎵';
+            } else {
+                song.pause();
+                musicBtn.innerText = '🔇';
+            }
+        }
+    </script>
+    <script>
+           const swiper = new Swiper(".mySwiper", {
+            loop: true,
+            autoplay: {
+                delay: 3000,
+                disableOnInteraction: false,
+            },
+            effect: "coverflow", // Smooth 3D effect
+            grabCursor: true,
+            centeredSlides: true,
+            slidesPerView: "auto",
+            coverflowEffect: {
+                rotate: 50,
+                stretch: 0,
+                depth: 100,
+                modifier: 1,
+                slideShadows: true,
+            },
+            pagination: {
+                el: ".swiper-pagination",
+                clickable: true,
+            },
+        });
+    </script>
+</body>
+</html>
