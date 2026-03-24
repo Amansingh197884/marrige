@@ -87,7 +87,6 @@
             background-color: #fdfaf6;
         }
 
-        /* --- START SCREEN (The Photo Style) --- */
         #welcome-screen {
             position: fixed;
             top: 0;
@@ -112,7 +111,6 @@
             background: rgba(0, 0, 0, 0.2);
         }
 
-        /* Gold Line in middle like your photo */
         .invitation-box::before {
             content: "";
             position: absolute;
@@ -154,7 +152,6 @@
             color: white;
         }
 
-        /* --- MAIN CONTENT (Hidden initially) --- */
         #main-content {
             opacity: 0;
             transition: opacity 1s ease-in;
@@ -189,7 +186,6 @@
             box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
         }
 
-        /* Responsive Fixes */
         @media (max-width: 768px) {
             .couple-names {
                 font-size: 2.5rem;
@@ -203,7 +199,6 @@
 
         /* 4  */
 
-        /* --- FALLING PETALS ANIMATION --- */
         .petal {
             position: fixed;
             background-color: var(--petal-color);
@@ -247,7 +242,6 @@
             opacity: 0.3;
         }
 
-        /* --- TIMELINE DESIGN (From Image) --- */
         .timeline-container {
             position: relative;
             padding: 50px 0;

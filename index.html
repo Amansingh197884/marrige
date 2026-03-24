@@ -108,27 +108,24 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     
     <script>
-        // Smooth Animation trigger when switching tabs
         const triggerTabList = [].slice.call(document.querySelectorAll('#weddingTab button'))
         triggerTabList.forEach(function (triggerEl) {
             triggerEl.addEventListener('shown.bs.tab', function (event) {
                 const targetId = event.target.getAttribute('data-bs-target');
                 const targetContent = document.querySelector(targetId + ' .event-card');
                 targetContent.classList.remove('animate__fadeIn');
-                void targetContent.offsetWidth; // Trigger reflow
+                void targetContent.offsetWidth; 
                 targetContent.classList.add('animate__fadeIn');
             })
         })
     </script>
       <script>
         function openInvitation() {
-            // Slide up the welcome screen
             const welcome = document.getElementById('welcome-screen');
             const main = document.getElementById('main-content');
             
             welcome.style.transform = 'translateY(-100%)';
             
-            // Show main content
             setTimeout(() => {
                 main.style.opacity = '1';
                 welcome.style.display = 'none';
@@ -136,7 +133,6 @@
         }
     </script>
     <script>
-        // --- 1. Falling Petals Logic ---
         function createPetal() {
             const container = document.getElementById('leaf-container');
             const petal = document.createElement('div');
@@ -152,24 +148,19 @@
         }
         setInterval(createPetal, 300);
 
-        // --- 2. Open Invitation Logic ---
         const song = document.getElementById('wedding-song');
         const musicBtn = document.getElementById('music-control');
 
         function startEverything() {
-            // Hide Welcome Screen
             document.getElementById('welcome-screen').style.transform = 'translateY(-100%)';
             
-            // Show Content
             const main = document.getElementById('main-content');
             main.style.opacity = '1';
             
-            // Play Music
             song.play();
             musicBtn.style.display = 'block';
         }
 
-        // --- 3. Music Toggle Logic ---
         function toggleMusic() {
             if (song.paused) {
                 song.play();
@@ -187,7 +178,7 @@
                 delay: 3000,
                 disableOnInteraction: false,
             },
-            effect: "coverflow", // Smooth 3D effect
+            effect: "coverflow", 
             grabCursor: true,
             centeredSlides: true,
             slidesPerView: "auto",
